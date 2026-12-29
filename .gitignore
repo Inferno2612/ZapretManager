@@ -1,0 +1,12 @@
+/target/
+/gen/
+*.log
+*.exe
+*.zip
+*.rar
+.env
+.env.*
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
