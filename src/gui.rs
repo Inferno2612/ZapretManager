@@ -304,6 +304,13 @@ fn replace_span(src: &mut String, from: &str, to: &str, body: &str) -> Result<()
 pub fn batch(src: &str, n: usize, strat: &str, opts: &Value) -> Result<String> {
     ensure!(matches!(n, 1 | 2 | 3 | 12), "Неверный раздел");
     let mut src = adapter(src, n, if n == 1 { strat } else { "" })?;
+    if n == 1 && opts["automatic"] == false {
+        ensure!(
+            src.contains("start= auto"),
+            "Версия установщика службы изменилась. Ручной режим не поддерживается."
+        );
+        src = src.replacen("start= auto", "start= demand", 1);
+    }
     let label = LABELS[n - 1];
     replace_span(
         &mut src,
@@ -516,6 +523,11 @@ pub fn verify(d: &Path, src: &str) -> Result<()> {
     assert_eq!(fake["modes"].as_array().unwrap().len(), 4);
     for n in [1, 2, 3, 12] {
         let body = batch(src, n, "general", &json!({}))?;
+        if n == 1 {
+            assert!(body.contains("start= auto"));
+            let manual = batch(src, n, "general", &json!({"automatic":false}))?;
+            assert!(manual.contains("start= demand") && !manual.contains("start= auto"));
+        }
         assert!(!body.contains("set /p ") && !body.lines().any(|l| l.trim() == "pause"));
         if n == 3 || n == 12 {
             let output = worker(d, &body, "", false)?;

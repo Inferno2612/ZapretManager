@@ -282,6 +282,7 @@ fn adapter(src: &str, n: usize, strategy: &str) -> Result<String> {
     Ok(out.replace("goto menu\r\n", "exit /b\r\n"))
 }
 mod gui;
+mod startup;
 fn state() -> Result<Value> {
     let sc = Command::new(system("sc.exe"))
         .args(["query", "zapret"])
@@ -307,7 +308,7 @@ fn state() -> Result<Value> {
             .unwrap_or_default()
     };
     Ok(
-        json!({"installed":sc.status.success(),"running":running,"strategy":value("zapret-discord-youtube"),"image":value("ImagePath")}),
+        json!({"startMode":key.as_ref().and_then(|k| k.get_value::<u32,_>("Start").ok()),"login":startup::info(),"installed":sc.status.success(),"running":running,"strategy":value("zapret-discord-youtube"),"image":value("ImagePath")}),
     )
 }
 
@@ -465,6 +466,14 @@ fn run(base: &Path, op: &str, arg: &str, n: usize) -> Result<Value> {
         "service" => return Ok(json!(gui::execute(&folder(&c)?, n, arg)?)),
         "hosts" => return gui::host_preview(),
         "progress" | "cancel" => return gui::progress(&folder(&c)?, op == "cancel"),
+        "login" | "service_startup" => {
+            ensure!(matches!(arg, "on" | "off"), "Неверный режим");
+            if op == "login" {
+                startup::app(arg == "on")?
+            } else {
+                startup::service(arg == "on")?
+            }
+        }
         "power" => {
             let verb = match arg {
                 "start" => "Start-Service",

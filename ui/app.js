@@ -1,4 +1,4 @@
-const paths={
+const paths={power:'M12 2v10M6 5a9 9 0 1 0 12 0',
 home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
 layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
 list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
@@ -38,8 +38,8 @@ for(let i=0;i<84;i++){let a=i/83;g.beginPath();g.moveTo(155,120+a*70);g.bezierCu
 window.onresize=wave
 function render(){
 let nav=i=>B('<span>'+names[i]+'</span>','p'+i,icons[i],page==i?'active':'',names[i])
-$('side').innerHTML='<div class="brand"><svg viewBox="0 0 34 34"><path fill="#6ceac1" d="M7 3h26l-5 7H2zM18 12h9L15 23H6zM6 25h26l-5 7H1z"/></svg><div>Zapret <span>Manager</span></div></div><nav>'+[0,1,2].map(nav).join('')+'<small>ИНСТРУМЕНТЫ</small>'+[3,4,5,6].map(nav).join('')+'</nav><div class="bottom"><nav>'+nav(7)+'</nav><div class="demo flex">'+I('box')+'<span>Manager 0.3</span></div></div>'
-$('wrap').innerHTML='<header><h1>'+names[page]+'</h1><div class="flex">'+B('Все функции','service','layers')+B('','help','help','icon','Справка')+'</div></header>'+(s.strategies||page===6?[home,()=>'<section>'+row('<h2>Доступные стратегии</h2>',B('Тестирование','p3','test'))+'<input type="search" id="search" placeholder="Поиск стратегии"><div id="choices">'+choices()+'</div></section>',lists,tests,diag,updates,()=>events(),prefs][page]():intro())
+$('side').innerHTML='<div class="brand"><svg viewBox="0 0 34 34"><path fill="#6ceac1" d="M7 3h26l-5 7H2zM18 12h9L15 23H6zM6 25h26l-5 7H1z"/></svg><div>Zapret <span>Manager</span></div></div><nav>'+[0,1,2].map(nav).join('')+'<small>ИНСТРУМЕНТЫ</small>'+[3,4,5,6].map(nav).join('')+'</nav><div class="bottom"><nav>'+nav(7)+'</nav><div class="demo flex">'+I('box')+'<span>Manager 0.4</span></div></div>'
+$('wrap').innerHTML='<header><h1>'+names[page]+'</h1><div class="flex">'+B('Все функции','service','layers')+B('','help','help','icon','Справка')+'</div></header>'+(s.strategies||page===6||page===7?[home,()=>'<section>'+row('<h2>Доступные стратегии</h2>',B('Тестирование','p3','test'))+'<input type="search" id="search" placeholder="Поиск стратегии"><div id="choices">'+choices()+'</div></section>',lists,tests,diag,updates,()=>events(),prefs][page]():intro())
 wave();count()
 }
 let page=0,list=0,s={config:{}},timer,archive='',text='',busy=false,chosen='',historyItems=JSON.parse(localStorage.getItem('zmEvents')||'[]')
@@ -50,12 +50,32 @@ function events(n){return '<section>'+row('<h2>'+(n?'Последние собы
 function status(){return !s.installed?'Служба не установлена':s.running?'Служба работает':'Служба остановлена'}
 function menu(){popup('Все функции',cmd.map((t,i)=>i===0?'':B('<span>'+(i||'↗')+'</span>'+t,'svc'+i,'','ghost menu')).join(''))}
 function settings(){return '<section class="settings"><h2>Быстрые настройки</h2>'+[4,5,7,6].map((k,i)=>row(label(['game','globe','video','restart'][i],cmd[k]),B(esc(s.settings[k-4])+I('right'),'svc'+k))).join('')+'</section>'}
-function intro(){return '<div class="hero"><canvas id="wave"></canvas><div class="status">Подключите Zapret</div><p>Выберите ZIP релиза Flowseal или оригинальный RAR версии 2.0.0.</p><div class="actions">'+B('Выбрать архив','file','upload','primary')+B('Открыть GitHub','releases','right')+'</div></div><div class="grid"><section><h2>'+status()+'</h2><p>При импорте файлы попадут в новую папку. Существующая служба останется без изменений до переустановки.</p>'+B('Обновить статус','refresh','restart')+'</section>'+drop()+'</div>'+events(3)}
-function home(){return '<div class="hero '+(s.running?'':'off')+'"><canvas id="wave"></canvas><div class="flex status"><i class="dot"></i>'+status()+'</div><div class="flex meta">'+I('box')+'Сборка '+esc(s.config.ver)+(s.installed?' · '+esc(s.strategy||'Стратегия неизвестна'):'')+'</div><div class="actions">'+(s.installed?B(s.running?'Остановить':'Запустить',s.running?'stop':'start',s.running?'stop':'play','primary')+(s.running?B('Перезапустить','restart','restart'):''):B('Установить службу','svc1','play','primary'))+B('','more','more','icon','Управление службой')+'</div></div>'+(s.installed&&!s.bound?'<section class="space">'+row('Служба Windows привязана к другой папке.',B('Применить сборку','svc1'))+'</section>':'')+'<div class="grid">'+settings()+'<div class="stack"><section><h2>Стратегия службы</h2>'+B(esc(s.strategy||'Выбрать стратегию')+I('down'),'p1','layers','strategy')+B('Тестировать стратегии '+I('right'),'p3','','link')+'</section>'+drop()+'</div></div>'+events(3)}
+function intro(){return '<div class="hero"><canvas id="wave"></canvas><div class="status">Подключите Zapret</div><p>Выберите ZIP релиза Flowseal или оригинальный RAR версии 2.0.0.</p><div class="actions">'+B('Выбрать архив','file','upload','primary')+B('Открыть GitHub','releases','right')+'</div></div><div class="grid"><section><h2>'+status()+'</h2><p>При импорте файлы попадут в новую папку. Существующая служба останется без изменений до переустановки.</p>'+B('Настроить автозапуск','p7','power')+'</section>'+drop()+'</div>'+events(3)}
+function home(){return '<div class="hero '+(s.running?'':'off')+'"><canvas id="wave"></canvas><div class="flex status"><i class="dot"></i>'+status()+'</div><div class="flex meta">'+I('box')+'Сборка '+esc(s.config.ver)+(s.installed?' · '+esc(s.strategy||'Стратегия неизвестна'):'')+'</div><div class="actions">'+(s.installed?B(s.running?'Остановить':'Запустить',s.running?'stop':'start',s.running?'stop':'play','primary')+(s.running?B('Перезапустить','restart','restart'):''):B('Установить службу','svc1','play','primary'))+B('Автозапуск'+(s.installed?(s.startMode===2?' · Вкл.':' · Выкл.') : ''),'p7','power')+B('','more','more','icon','Управление службой')+'</div></div>'+(s.installed&&!s.bound?'<section class="space">'+row('Служба Windows привязана к другой папке.',B('Применить сборку','svc1'))+'</section>':'')+'<div class="grid">'+settings()+'<div class="stack"><section><h2>Стратегия службы</h2>'+B(esc(s.strategy||'Выбрать стратегию')+I('down'),'p1','layers','strategy')+B('Тестировать стратегии '+I('right'),'p3','','link')+'</section>'+drop()+'</div></div>'+events(3)}
 function choices(){return s.strategies.map((t,i)=>row(label('layers',esc(t)),B(s.bound&&s.strategy===t?'Переустановить':'Установить','use'+i))).join('')}
 function updates(){return '<div class="stack"><section>'+row('<h2>Zapret '+esc(s.config.ver)+'</h2>',B('Релизы GitHub','releases','right'))+row(esc(s.config.path),B('Открыть','open'))+(s.config.old?row('Предыдущая сборка '+esc(s.config.old.ver),B('Откатить','rollback')):'')+'</section>'+drop()+'<section>'+[11,9,10].map(k=>row(cmd[k],B('Запустить','svc'+k))).join('')+'</section></div>'}
 function lists(){return '<section>'+select('list',files,list,'Список')+'<textarea id="edit" spellcheck="false">'+esc(text)+'</textarea><div class="actions">'+B('Сохранить','save','ok','primary')+B('Убрать повторы','dedup')+B('Перечитать','reload')+'</div><p class="space">Редактируется выбранная сборка. Перед записью сохраняется копия файла. Для применения может потребоваться перезапуск службы.</p></section>'}
-function prefs(){return '<div class="stack">'+settings()+'<section>'+row(status(),B('Управление','more'))+row(cmd[8],B('Заменить','svc8'))+row('Все функции',B('Открыть','service','layers'))+'</section></div>'}
+function startupPanel(){
+ const app=s.login||{},auto=s.startMode===2
+ const toggle=(title,id,on)=>'<button type="button" class="toggle '+(on?'on':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+title+'" data-a="'+id+'"></button>'
+ const serviceText=s.installed?(auto?'Автоматически при загрузке Windows':s.startMode===4?'Служба отключена в Windows':s.startMode===3?'Вручную · после запуска менеджером':'Режим службы не определён'):'Сначала выберите и установите стратегию'
+ const managerText=app.other?'В автозапуске другая копия менеджера':app.enabled?'Окно откроется при входе в вашу учётную запись':'Открывать окно при входе в вашу учётную запись'
+ return '<section class="startup"><h2>'+I('power')+'Автозапуск</h2>'+
+ row(label('layers','Служба Zapret',serviceText),s.installed?toggle('Автозапуск службы Zapret','toggleSvc',auto):B(s.strategies?'Установить службу':'Выбрать архив',s.strategies?'svc1':'file'))+
+ row(label('home','Zapret Manager',managerText),toggle('Открывать менеджер при входе','toggleApp',app.enabled))+
+ (app.enabled&&app.blocked?'<p class="amber">Windows отключила запуск менеджера. Откройте «Параметры → Приложения → Автозагрузка» и разрешите Zapret Manager.</p>':'')+
+ (s.installed&&!s.bound?'<p class="amber">Служба запущена или установлена из другой папки. Переключатель меняет её режим запуска.</p>':'')+
+ '</section>'
+}
+async function applyStartup(target,on){
+ await call(target,on?'on':'off')
+ await refresh()
+ const note=(target==='login'?'Запуск менеджера при входе':'Автозапуск службы')+(on?' включён':' выключен')
+ log(note);toast(note)
+}
+
+
+function prefs(){return '<div class="stack">'+startupPanel()+(!s.strategies?'<section><h2>Подключение Zapret</h2><p>Настройки фильтров появятся после импорта сборки.</p>'+drop()+'</section></div>':settings()+'<section>'+row(status(),B('Управление','more'))+row(cmd[8],B('Заменить','svc8'))+row('Все функции',B('Открыть','service','layers'))+'</section></div>')}
 let reports={},params={},pending=null,polling,mode='standard',selected=null
 const more=()=>s.more||{files:[],active:[],modes:[]}
 function remember(){try{localStorage.setItem('zmReports',JSON.stringify(reports))}catch{toast('Недостаточно места для сохранения отчёта')}}
@@ -113,7 +133,7 @@ async function prepare(n,strat=''){
  if(n===1&&!strat){page=1;render();return}
  let m=more(),body='',title='Сохранить'
  switch(n){
- case 1:body='<h3>'+esc(strat)+'</h3><p>Будет создана или заменена служба Windows с автозапуском. Установщик может включить TCP timestamps.</p>';title='Установить';break
+ case 1:body='<h3>'+esc(strat)+'</h3><p>Служба запустится сразу. Установщик заменит существующую службу Zapret и может включить TCP timestamps.</p>'+check('automatic','Запускать службу при загрузке Windows',!s.installed||s.startMode===2)+'<small>Если снять флажок, после перезагрузки службу можно будет запустить вручную.</small>';title='Установить';break
  case 2:body='<p>Остановить процессы winws и удалить службы Zapret, WinDivert и WinDivert14? Это может повлиять на другие программы. Файлы сборки останутся на месте.</p>';title='Удалить службы';break
  case 3:body='<p>Проверить состояние Zapret, WinDivert и процессов winws?</p>';title='Проверить';break
  case 4:body=field('Режим','opt',['Выключен','TCP + UDP','TCP','UDP'],choices4.indexOf(s.settings[0]))+['tcp','udp'].map(p=>'<label class="field">Порты '+p.toUpperCase()+'<input id="'+p+'" value="'+esc(m[p]).replaceAll('"','&quot;')+'"></label>').join('')+'<small>Например, 1024-65535 или 80,443,8000-8100</small>';break
@@ -129,6 +149,7 @@ async function prepare(n,strat=''){
  popup(cmd[n],body+buttons(n,title))
 }
 function collect(n){
+ if(n===1)params.automatic=$('automatic').checked
  const i=$('opt')?.selectedIndex
  if(n===4)params={value:choices4[i],tcp:$('tcp').value.trim(),udp:$('udp').value.trim()}
  if(n===5)params.value=choices5[i]
@@ -173,7 +194,7 @@ async function perform(n){
  if(page===2)text=await call('read','',list)
  await refresh()
  let fail=n===1&&(!s.bound||!s.running||params.value!==s.strategy)?'Установка не подтверждена':n===2&&s.installed?'Служба всё ещё зарегистрирована':''
- log((fail||'Результат')+' · '+cmd[n])
+ if(n===1&&!fail&&s.startMode!==(params.automatic?2:3))fail='Проверьте режим автозапуска в настройках';log((fail||'Результат')+' · '+cmd[n])
  if(n===12||n===13){$('report')?.scrollIntoView({behavior:'smooth'});return}
  popup(fail||cmd[n],(n<=3?'<p>'+status()+'</p>':'')+'<pre>'+esc(out)+'</pre>'+(n===11?'<p>Выбранная сборка · '+esc(s.config.ver)+'</p>'+B('Релизы GitHub','releases'):'')+buttonsClose())
 }
@@ -185,13 +206,17 @@ async function preview(path){if(!path)return;let r=await call('preview',path);ar
 async function act(a){
  if(/^p\d$/.test(a)){let p=+a[1];if(p===2&&s.strategies)text=await call('read','',list);page=p;render();scrollTo(0,0);return}
  if(a.startsWith('use'))return prepare(1,s.strategies[+a.slice(3)])
+ if(a==='svcOffMode'||a==='svcOnMode')return applyStartup('service_startup',a==='svcOnMode')
  if(a.startsWith('svc'))return prepare(+a.slice(3))
  if(a.startsWith('go')){let n=+a.slice(2);collect(n);return perform(n)}
  if(a.startsWith('begin'))return begin(+a.slice(5))
  if(a.startsWith('forget')){delete reports[+a.slice(6)];remember();render();return}
  if(a==='all'||a==='none'){for(let b of document.querySelectorAll('#options input'))b.checked=a==='all';count();return}
  switch(a){
- case 'close':break;case 'help':popup('Zapret Manager 0.3','<p>Импортируйте ZIP или RAR 2.0.0 релиза, затем выберите стратегию и установите службу. При обновлении или откате переустановите службу из нужной папки.</p><p>Проверки и результаты доступны в приложении. Для системных действий потребуется подтверждение Windows. Поддерживается меню Flowseal 2.0.0.</p>'+B('Релизы Flowseal','releases'));break
+ case 'toggleApp':if(s.login?.other)return confirmBox('Сменить копию менеджера?','При входе в Windows будет открываться текущая копия.','loginOn','Заменить');return applyStartup('login',!s.login?.enabled)
+ case 'loginOn':return applyStartup('login',true)
+ case 'toggleSvc':return confirmBox(s.startMode===2?'Отключить автозапуск службы?':'Включить автозапуск службы?',(s.startMode===2?'После перезагрузки службу потребуется запускать вручную.':'Служба будет запускаться при загрузке Windows до входа пользователя.')+' Текущее состояние службы не изменится. Windows запросит права администратора.',s.startMode===2?'svcOffMode':'svcOnMode','Применить')
+ case 'close':break;case 'help':popup('Zapret Manager 0.4','<p>Импортируйте ZIP или RAR 2.0.0 релиза, затем выберите стратегию и установите службу. При обновлении или откате переустановите службу из нужной папки.</p><p>Проверки и результаты доступны в приложении. Для системных действий потребуется подтверждение Windows. Поддерживается меню Flowseal 2.0.0.</p>'+B('Релизы Flowseal','releases'));break
  case 'service':if(!s.strategies)throw Error('Сначала импортируйте ZIP или RAR 2.0.0.');menu();break
  case 'more':popup('Управление службой',[1,2,3].map(n=>row(n===1&&s.installed?'Переустановить службу':cmd[n],B('Открыть','svc'+n))).join('')+row('Статус Windows',B('Обновить','refresh')));break
  case 'refresh':await refresh();break
@@ -222,7 +247,7 @@ document.onchange=e=>{count();if(e.target.dataset.k==='list'){list=e.target.sele
 document.oninput=e=>{if(e.target.id==='search')for(let r of $('choices').children)r.style.display=r.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none'}
 invoke(refresh)
 window.__TAURI__.event.listen('tauri://drag-drop',e=>invoke(()=>preview(e.payload.paths[0])))
-setInterval(()=>{if(!page&&!busy&&!D.open)invokeQuiet()},5000)
-async function invokeQuiet(){try{const v=await call('state');if(!page&&!busy&&!D.open&&(s.running!==v.running||s.installed!==v.installed||s.strategy!==v.strategy))await refresh()}catch{}}
+setInterval(()=>{if((!page||page===7)&&!busy&&!D.open)invokeQuiet()},5000)
+async function invokeQuiet(){try{const v=await call('state');if((!page||page===7)&&!busy&&!D.open&&(s.startMode!==v.startMode||JSON.stringify(s.login)!==JSON.stringify(v.login)||s.running!==v.running||s.installed!==v.installed||s.strategy!==v.strategy))await refresh()}catch{}}
 
 

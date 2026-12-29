@@ -31,9 +31,24 @@
     }
   },
   "bundle": {
-    "active": false,
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "useLocalToolsDir": true,
     "icon": [
       "icon.ico"
-    ]
+    ],
+    "publisher": "Inferno2612",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Russian"
+        ],
+        "installerIcon": "icon.ico",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    }
   }
 }
